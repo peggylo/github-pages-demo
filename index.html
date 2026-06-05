@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Pages 是什麼？</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+      color: #e6edf3;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.15);
+      border: 1px solid rgba(88, 166, 255, 0.4);
+      color: #58a6ff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #58a6ff, #79c0ff, #a5d6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #8b949e;
+      max-width: 500px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
+
+    .hero-box {
+      background: rgba(22, 27, 34, 0.8);
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      max-width: 680px;
+      margin: 0 auto 80px;
+      padding: 32px 36px;
+      text-align: left;
+    }
+
+    .hero-box h2 {
+      font-size: 1rem;
+      color: #58a6ff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .code-block {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #8b949e;
+    }
+
+    .code-block .comment { color: #6e7681; }
+    .code-block .keyword { color: #ff7b72; }
+    .code-block .string { color: #a5d6ff; }
+    .code-block .path { color: #7ee787; }
+
+    section.features {
+      max-width: 960px;
+      margin: 0 auto 80px;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 48px;
+      color: #e6edf3;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #58a6ff;
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #e6edf3;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+
+    .steps {
+      max-width: 720px;
+      margin: 0 auto 80px;
+      padding: 0 20px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #1f6feb, #58a6ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .step-content h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      font-size: 0.9rem;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #21262d;
+      color: #6e7681;
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .pulse {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #3fb950;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge"><span class="pulse"></span>免費 · 無需伺服器 · 直接從 Git 部署</div>
+    <h1>GitHub Pages</h1>
+    <p class="subtitle">把你的 repository 變成一個公開網站，只需要 push 一個 HTML 檔案。</p>
+
+    <div class="hero-box">
+      <h2>你現在看到的這個頁面，就是用 GitHub Pages 托管的</h2>
+      <div class="code-block">
+        <span class="comment"># 整個流程只要三步</span><br>
+        <span class="keyword">git</span> add <span class="path">index.html</span><br>
+        <span class="keyword">git</span> commit -m <span class="string">"my first page"</span><br>
+        <span class="keyword">git</span> push<br><br>
+        <span class="comment"># 然後你就有一個網址了</span><br>
+        <span class="path">https://username.github.io/repo-name</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="features">
+    <h2 class="section-title">為什麼用 GitHub Pages？</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">💸</div>
+        <h3>完全免費</h3>
+        <p>公開 repo 無限流量，不需要租伺服器、不需要買網域，就能讓全世界看到你的頁面。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Push 即部署</h3>
+        <p>每次 git push 都會自動觸發部署，通常 1 分鐘內更新。沒有 CI 設定，沒有複雜流程。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>HTTPS 自動啟用</h3>
+        <p>GitHub 幫你處理 SSL 憑證，網址自動是 <code style="color:#7ee787">https://</code>，不用自己申請。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>自訂網域</h3>
+        <p>有自己的網域嗎？加一個 CNAME 檔案就能綁定，Pages 會自動幫你配上 HTTPS。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>支援靜態框架</h3>
+        <p>React、Vue、Next.js、Jekyll、Hugo… 主流靜態網站框架都有官方或社群 Action 可直接套用。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗂️</div>
+        <h3>版本即歷史</h3>
+        <p>網站內容就是 Git history，想回滾任何一版只要 <code style="color:#7ee787">git revert</code>，沒有「哪個版本上線了？」的問題。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <h2 class="section-title" style="text-align:left; font-size:1.4rem; margin-bottom:32px;">三步開始用</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>建立 Repository</h3>
+        <p>在 GitHub 上新建一個 public repo，或用你現有的 repo 也行。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>放入 index.html</h3>
+        <p>把你的 HTML 推上 main branch，或用 GitHub Actions 從框架 build 出靜態檔案。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>開啟 Pages 設定</h3>
+        <p>到 repo → Settings → Pages，選擇 branch 和目錄，儲存後幾秒就有網址。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      這個頁面的原始碼在
+      <a href="https://github.com/peggylo/github-pages-demo" target="_blank">github.com/peggylo/github-pages-demo</a>
+      &nbsp;·&nbsp;
+      用 GitHub Pages 免費托管
+    </p>
+  </footer>
+
+</body>
+</html>
